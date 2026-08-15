@@ -1,307 +1,675 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Md. Moniruzzaman Monir | Energy & Development Economist</title>
+<title>Md. Moniruzzaman Monir — Energy &amp; Development Economist</title>
+<meta name="description" content="Md. Moniruzzaman Monir, MSS candidate in Economics at Khulna University, researching the climate vulnerability–energy poverty nexus in coastal Bangladesh.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#0F172A;
-    --ink-soft:#334155;
-    --paper:#F8FAFC;
-    --paper-soft:#FFFFFF;
-    --teal:#0EA5E9;
-    --teal-bright:#38BDF8;
-    --ochre:#0EA5E9;
-    --muted:#64748B;
-    --line: #E2E8F0;
-    --tag-bg: rgba(14,165,233,0.1);
+    --ink:#17282A;
+    --ink-soft:#33484B;
+    --paper:#EEF0E6;
+    --paper-deep:#E4E7DA;
+    --card:#F9F8F1;
+    --teal:#3C6E71;
+    --teal-deep:#274F52;
+    --ochre:#C4872B;
+    --indigo:#2B3A67;
+    --line: rgba(23,40,42,0.14);
+    --line-soft: rgba(23,40,42,0.08);
+    --surface:#17282A;
+    --on-surface:#F5F3E8;
+    --on-accent:#17282A;
+    --max: 1040px;
   }
+  html[data-theme="dark"]{
+    --ink:#EDEFE6;
+    --ink-soft:#B7C4C0;
+    --paper:#12201F;
+    --paper-deep:#0D1817;
+    --card:#182726;
+    --teal:#5FA3A3;
+    --teal-deep:#8FC4C0;
+    --ochre:#E0A24A;
+    --indigo:#8C9EDB;
+    --line: rgba(237,239,230,0.16);
+    --line-soft: rgba(237,239,230,0.09);
+  }
+  body{transition:background-color .2s ease, color .2s ease;}
   *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
   body{
-    font-family:'IBM Plex Sans', sans-serif;
+    margin:0;
     background:var(--paper);
     color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
-  .display{font-family:'Fraunces', serif;}
-  .mono{font-family:'JetBrains Mono', monospace;}
+  h1,h2,h3,h4{
+    font-family:'Newsreader', serif;
+    font-weight:500;
+    line-height:1.15;
+    margin:0;
+    color:var(--ink);
+  }
   a{color:inherit;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
 
-  /* ---------- layout bands ---------- */
-  .band{padding:5.5rem 1.5rem;}
-  .band-ink{background:var(--paper-soft); color:var(--ink);} 
-  .band-paper{background:var(--paper); color:var(--ink);} 
-  .wrap{max-width:920px; margin:0 auto;}
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--ochre);
+    outline-offset:3px;
+    border-radius:2px;
+  }
 
-  /* wave divider */
-  .wave{display:block; width:100%; height:36px;} 
-  .wave-ink-to-paper path{fill:var(--paper);} 
-  .wave-paper-to-ink path{fill:var(--paper-soft);} 
-
-  /* ---------- nav ---------- */
-  header{
-    position:fixed; top:0; left:0; right:0; z-index:50;
-    background:rgba(248,250,252,0.92);
-    border-bottom:1px solid var(--line);
+  /* ===== NAV ===== */
+  header.site-nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
     backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line-soft);
   }
-  nav{max-width:920px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:0.9rem 1.5rem;}
-  .brand{font-family:'Fraunces',serif; font-weight:600; font-size:1.15rem; letter-spacing:0.01em; color:var(--ink);} 
-  .brand span{color:var(--teal);} 
-  .navlinks{display:none; gap:2rem; font-size:0.85rem; letter-spacing:0.03em; text-transform:uppercase;}
-  .navlinks a{opacity:0.75; transition:opacity .2s, color .2s; text-decoration:none; color:var(--ink-soft);} 
-  .navlinks a:hover{opacity:1; color:var(--teal);} 
-  @media(min-width:768px){.navlinks{display:flex;}}
+  .nav-inner{
+    max-width:var(--max); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    font-family:'Newsreader', serif;
+    font-size:1.05rem;
+    letter-spacing:0.01em;
+    text-decoration:none;
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .brand .mark{
+    display:inline-block; width:9px; height:9px; border-radius:50%;
+    background:var(--ochre);
+    transform:translateY(-1px);
+  }
+  nav.links{display:flex; gap:28px; align-items:center;}
+  nav.links a{
+    text-decoration:none; font-size:0.88rem; color:var(--ink-soft);
+    letter-spacing:0.02em;
+    padding:4px 0;
+    border-bottom:1px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  nav.links a:hover{color:var(--ink); border-color:var(--ochre);}
+  .nav-icon{display:flex; align-items:center; gap:16px;}
+  .icon-btn{
+    width:32px; height:32px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--surface); color:var(--on-surface);
+    text-decoration:none;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .icon-btn:hover{background:var(--teal-deep); color:var(--on-accent);}
+  .icon-btn svg{width:16px; height:16px;}
+  .menu-toggle{display:none;}
+  .theme-toggle{cursor:pointer; border:none;}
+  .theme-toggle svg{width:16px; height:16px;}
 
-  /* ---------- hero ---------- */
-  .hero{padding-top:9.5rem;}
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:var(--surface);
+    color:var(--on-surface);
+    overflow:hidden;
+    padding:96px 0 76px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(196,135,43,0.16), transparent 42%),
+      radial-gradient(circle at 12% 92%, rgba(60,110,113,0.35), transparent 55%);
+    pointer-events:none;
+  }
+  .contour{
+    position:absolute; inset:0; width:100%; height:100%;
+    opacity:0.5;
+    pointer-events:none;
+  }
+  .hero-inner{position:relative; z-index:2;}
   .eyebrow{
-    font-family:'JetBrains Mono',monospace; font-size:0.75rem; letter-spacing:0.14em;
-    text-transform:uppercase; color:var(--teal); margin-bottom:1.2rem; display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:#B7CFCE;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
   }
-  h1.hero-title{
-    font-size:clamp(2.2rem, 5vw, 3.6rem);
-    font-weight:600; line-height:1.08; margin:0 0 1.3rem 0; letter-spacing:-0.01em; color:var(--ink);
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--ochre);
   }
-  h1.hero-title em{font-style:italic; color:var(--teal); font-weight:500;}
-  .hero-sub{font-size:1.08rem; line-height:1.7; color:var(--muted); max-width:640px; margin-bottom:2.5rem;}
-  .btnrow{display:flex; flex-wrap:wrap; gap:0.9rem; margin-bottom:3.5rem;}
+  .hero h1{
+    font-size:clamp(2.3rem, 5vw, 3.6rem);
+    color:#F5F3E8;
+    max-width:14ch;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--ochre);
+  }
+  .hero-sub{
+    margin-top:22px;
+    max-width:56ch;
+    font-size:1.02rem;
+    color:#CBD6D2;
+  }
+  .hero-actions{
+    margin-top:34px;
+    display:flex; gap:14px; flex-wrap:wrap;
+    align-items:center;
+  }
   .btn{
-    display:inline-flex; align-items:center; gap:0.5rem;
-    padding:0.75rem 1.4rem; border-radius:6px; font-size:0.88rem; font-weight:500;
-    text-decoration:none; transition:all .2s ease;
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 22px;
+    border-radius:2px;
+    text-decoration:none;
+    font-size:0.9rem;
+    font-family:'IBM Plex Sans', sans-serif;
+    letter-spacing:0.01em;
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+    border:1px solid transparent;
   }
-  .btn-solid{background:var(--teal); color:#FFFFFF;}
-  .btn-solid:hover{background:#0284C7;}
-  .btn-line{border:1px solid var(--line); color:var(--ink);} 
-  .btn-line:hover{border-color:var(--teal); color:var(--teal);} 
+  .btn-primary{background:var(--ochre); color:var(--on-accent);}
+  .btn-primary:hover{transform:translateY(-1px); background:#D6963A;}
+  .btn-ghost{border-color:rgba(245,243,232,0.35); color:#F5F3E8;}
+  .btn-ghost:hover{border-color:var(--ochre); color:var(--ochre);}
 
-  /* field ledger stat strip */
-  .ledger{
-    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-    display:grid; grid-template-columns:repeat(2,1fr); gap:0;
+  /* Stat strip */
+  .stats{
+    position:relative; z-index:2;
+    margin-top:64px;
+    display:grid; grid-template-columns:repeat(4,1fr);
+    border-top:1px solid rgba(245,243,232,0.16);
   }
-  @media(min-width:640px){.ledger{grid-template-columns:repeat(4,1fr);}}
-  .ledger-cell{padding:1.3rem 1rem; border-right:1px solid var(--line);} 
-  .ledger-cell:last-child{border-right:none;} 
-  .ledger-num{font-family:'JetBrains Mono',monospace; font-size:1.5rem; color:var(--teal); display:block;}
-  .ledger-label{font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted); margin-top:0.3rem; display:block;}
-
-  /* ---------- section heads ---------- */
-  .section-head{margin-bottom:2.6rem;}
-  .section-num{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--teal); letter-spacing:0.08em;}
-  .band-paper .section-num{color:var(--teal);} 
-  h2.section-title{
-    font-family:'Fraunces',serif; font-weight:600; font-size:2rem; margin:0.35rem 0 0 0; letter-spacing:-0.01em; color:var(--ink);
+  .stat{padding:22px 6px 0; border-left:1px solid rgba(245,243,232,0.16);}
+  .stat:first-child{border-left:none;}
+  .stat .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:1.5rem;
+    color:var(--ochre);
+  }
+  .stat .label{
+    font-size:0.76rem;
+    color:#AFC0BC;
+    margin-top:4px;
+    letter-spacing:0.01em;
   }
 
-  /* ---------- about ---------- */
-  .about-grid{display:grid; gap:2.2rem;}
-  @media(min-width:768px){.about-grid{grid-template-columns:1.3fr 1fr;}}
-  .about-text p{line-height:1.75; font-size:1.02rem; margin:0 0 1.1rem 0; color:var(--ink-soft);} 
+  /* tide divider */
+  .tide{
+    display:block; width:100%; height:34px;
+    margin-top:0;
+  }
+
+  /* ===== SECTION GENERIC ===== */
+  section{padding:76px 0;}
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    gap:24px; margin-bottom:40px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:18px;
+  }
+  .section-head .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--teal-deep);
+  }
+  .section-head h2{
+    font-size:1.9rem;
+    margin-top:6px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about-grid{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:56px;
+    align-items:start;
+  }
+  .about-grid p{color:var(--ink-soft); margin:0 0 16px;}
+  .about-grid p:last-child{margin-bottom:0;}
   .thesis-card{
-    background:#FFFFFF; color:var(--ink); border-radius:8px; padding:1.6rem;
-    border:1px solid var(--line); border-left:3px solid var(--teal);
-    box-shadow:0 1px 3px rgba(15,23,42,0.06);
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:3px solid var(--teal);
+    padding:22px 24px;
+    border-radius:2px;
   }
-  .thesis-card .k{font-family:'JetBrains Mono',monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--teal); display:block; margin-bottom:0.5rem;} 
-  .thesis-card p{font-size:0.95rem; line-height:1.6; margin:0 0 1.1rem 0; color:var(--ink-soft);} 
-  .thesis-card p:last-child{margin-bottom:0;} 
-  .degree-row{display:flex; justify-content:space-between; align-items:baseline; margin-top:0.9rem; padding-top:0.9rem; border-top:1px solid var(--line);} 
-  .degree-row:first-of-type{border-top:none; margin-top:0; padding-top:0;} 
+  .thesis-card .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--teal-deep);
+  }
+  .thesis-card h3{
+    font-size:1.15rem; margin-top:8px; margin-bottom:10px;
+  }
+  .thesis-card p{font-size:0.92rem; color:var(--ink-soft); margin:0;}
 
-  /* ---------- research / publications ---------- */
-  .pub-card{
-    background:#FFFFFF; border:1px solid var(--line); border-radius:8px; padding:1.5rem 1.7rem; margin-bottom:1rem;
-    transition:border-color .2s, box-shadow .2s;
+  .edu-list{margin-top:26px; display:flex; flex-direction:column;}
+  .edu-item{
+    display:flex; gap:18px;
+    padding:16px 0;
+    border-top:1px solid var(--line-soft);
   }
-  .pub-card:hover{border-color:var(--teal-bright); box-shadow:0 4px 12px rgba(14,165,233,0.1);} 
-  .pub-tag{
-    font-family:'JetBrains Mono',monospace; font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em;
-    color:var(--teal); display:inline-block; margin-bottom:0.6rem;
+  .edu-item:first-child{border-top:none;}
+  .edu-year{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--teal-deep);
+    white-space:nowrap;
+    padding-top:2px;
+    min-width:88px;
   }
-  .pub-title{font-size:1.02rem; font-weight:500; line-height:1.5; margin:0 0 0.4rem 0; color:var(--ink);} 
-  .pub-meta{font-size:0.87rem; color:var(--muted); line-height:1.55;} 
-  .interest-pills{display:flex; flex-wrap:wrap; gap:0.55rem; margin-top:1.8rem;} 
-  .pill{
-    font-family:'JetBrains Mono',monospace; font-size:0.75rem; padding:0.4rem 0.85rem;
-    background:var(--tag-bg); border:1px solid rgba(14,165,233,0.25); color:#0369A1; border-radius:20px;
-  }
+  .edu-body h4{font-size:1rem; font-weight:600; font-family:'IBM Plex Sans',sans-serif;}
+  .edu-body .school{font-size:0.85rem; color:var(--ink-soft); margin-top:2px;}
+  .edu-body .cgpa{font-size:0.8rem; color:var(--teal-deep); margin-top:4px; font-family:'IBM Plex Mono', monospace;}
 
-  /* ---------- fieldwork timeline ---------- */
-  .timeline{position:relative; border-left:1px solid var(--line); margin-left:0.4rem; padding-left:1.8rem;} 
-  .tl-item{position:relative; margin-bottom:2.4rem;} 
-  .tl-item:last-child{margin-bottom:0;} 
-  .tl-dot{position:absolute; left:-2.02rem; top:0.3rem; width:10px; height:10px; border-radius:50%; background:var(--teal); border:2px solid var(--paper);} 
-  .tl-role{font-size:1.12rem; font-weight:600; margin:0; color:var(--ink);} 
-  .tl-org{color:var(--teal); font-weight:500;} 
-  .tl-date{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--muted); display:block; margin:0.15rem 0 0.7rem 0;} 
-  .tl-item ul{margin:0; padding-left:1.1rem;} 
-  .tl-item li{margin-bottom:0.4rem; line-height:1.6; color:var(--ink-soft); font-size:0.95rem;} 
-
-  /* ---------- skills ---------- */
-  .skill-grid{display:grid; gap:1.6rem; grid-template-columns:1fr;} 
-  @media(min-width:640px){.skill-grid{grid-template-columns:1fr 1fr;}} 
-  .skill-block{background:#FFFFFF; border:1px solid var(--line); border-radius:8px; padding:1.4rem 1.5rem;} 
-  .skill-block h3{
-    font-family:'JetBrains Mono',monospace; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.07em;
-    color:var(--teal); margin:0 0 0.9rem 0;
-  }
-  .skill-block ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:0.5rem;} 
-  .skill-block li{
-    font-size:0.85rem; padding:0.35rem 0.7rem; background:var(--tag-bg); border-radius:6px; color:#0369A1;
+  /* interests chips */
+  .chips{display:flex; flex-wrap:wrap; gap:9px; margin-top:22px;}
+  .chip{
+    font-size:0.78rem;
+    padding:6px 13px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono', monospace;
+    background:var(--card);
   }
 
-  /* ---------- leadership ---------- */
-  .lead-row{display:flex; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--line);} 
-  .lead-row:last-child{border-bottom:none;} 
-  .lead-year{font-family:'JetBrains Mono',monospace; font-size:0.82rem; color:var(--teal); width:80px; flex-shrink:0;} 
+  /* ===== RESEARCH / PUBLICATIONS ===== */
+  .pub-list{display:flex; flex-direction:column;}
+  .pub{
+    display:grid; grid-template-columns:120px 1fr;
+    gap:24px;
+    padding:26px 0;
+    border-top:1px solid var(--line-soft);
+  }
+  .pub:first-child{border-top:none;}
+  .pub-status{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--ochre);
+    padding-top:3px;
+  }
+  .pub-status.published{color:var(--teal-deep);}
+  .pub-status.progress{color:var(--ochre);}
+  .pub-status.talk{color:var(--indigo);}
+  .pub h3{font-size:1.08rem; font-weight:500; margin-bottom:8px; line-height:1.35;}
+  .pub .authors{font-size:0.88rem; color:var(--ink-soft); margin-bottom:6px;}
+  .pub .venue{font-size:0.84rem; color:var(--ink-soft); font-style:italic;}
+  .pub .venue a{color:var(--teal-deep); text-decoration:none; border-bottom:1px solid var(--line);}
+  .pub .venue a:hover{border-color:var(--teal-deep);}
+  .pub strong.me{color:var(--ink); font-weight:600; font-style:normal;}
+  .pdf-link{
+    display:inline-flex; align-items:center; gap:6px;
+    margin-top:12px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.02em;
+    color:var(--teal-deep);
+    text-decoration:none;
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:2px;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .pdf-link svg{width:14px; height:14px;}
+  .pdf-link:hover{background:var(--teal); color:#fff; border-color:var(--teal);}
 
-  /* ---------- contact ---------- */
-  .contact-grid{display:grid; gap:1rem; margin-top:2rem;} 
-  @media(min-width:640px){.contact-grid{grid-template-columns:1fr 1fr;}} 
-  .contact-card{background:#FFFFFF; border:1px solid var(--line); border-radius:8px; padding:1.3rem 1.5rem; display:flex; flex-direction:column; gap:0.2rem;} 
-  .contact-card .k{font-family:'JetBrains Mono',monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.07em; color:var(--muted);} 
-  .contact-card .v{font-size:1rem; text-decoration:none; color:var(--ink);} 
-  .contact-card .v:hover{color:var(--teal);} 
-  .refs{margin-top:3rem; padding-top:2rem; border-top:1px solid var(--line);} 
-  .ref-item{margin-bottom:1rem; font-size:0.92rem; line-height:1.55;} 
-  .ref-item .name{font-weight:600;} 
-  .ref-item .role{color:var(--ink-soft); opacity:0.8; display:block; font-size:0.86rem;} 
+  /* ===== FIELDWORK / EXPERIENCE ===== */
+  .timeline{
+    position:relative;
+    padding-left:26px;
+    border-left:1px solid var(--line);
+  }
+  .tl-item{position:relative; padding-bottom:44px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute; left:-31px; top:4px;
+    width:9px; height:9px; border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--teal);
+  }
+  .tl-year{font-family:'IBM Plex Mono', monospace; font-size:0.76rem; color:var(--teal-deep); margin-bottom:6px;}
+  .tl-item h3{font-size:1.1rem; margin-bottom:4px;}
+  .tl-role{font-size:0.86rem; color:var(--ink-soft); margin-bottom:12px;}
+  .tl-item ul{margin:0; padding-left:18px; color:var(--ink-soft); font-size:0.93rem;}
+  .tl-item li{margin-bottom:6px;}
 
-  footer{padding:2.2rem 1.5rem; text-align:center; font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--muted); background:var(--paper-soft); border-top:1px solid var(--line);} 
+  /* ===== SKILLS ===== */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .skill-col{background:var(--card); padding:26px 24px;}
+  .skill-col h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--teal-deep);
+    margin-bottom:16px;
+  }
+  .skill-col ul{list-style:none; margin:0; padding:0;}
+  .skill-col li{
+    font-size:0.9rem; color:var(--ink-soft);
+    padding:7px 0;
+    border-top:1px solid var(--line-soft);
+  }
+  .skill-col li:first-child{border-top:none;}
+
+  .misc-row{
+    margin-top:40px;
+    display:grid; grid-template-columns:1fr 1fr; gap:40px;
+  }
+  .misc-row--single{grid-template-columns:1fr; max-width:360px;}
+  .misc-row h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--teal-deep);
+    margin-bottom:14px;
+  }
+  .misc-row ul{margin:0; padding-left:18px; color:var(--ink-soft); font-size:0.9rem;}
+  .misc-row li{margin-bottom:6px;}
+  .lang-row{display:flex; gap:28px; margin-top:4px;}
+  .lang-item .name{font-size:0.92rem; font-weight:600;}
+  .lang-item .level{font-size:0.8rem; color:var(--teal-deep); font-family:'IBM Plex Mono', monospace;}
+
+  /* ===== REFERENCES ===== */
+  .ref-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .ref-card{
+    background:var(--card); border:1px solid var(--line);
+    padding:20px 22px; border-radius:2px;
+  }
+  .ref-card .name{font-weight:600; font-size:0.98rem;}
+  .ref-card .role{font-size:0.85rem; color:var(--ink-soft); margin-top:3px;}
+  .ref-card .email{font-size:0.82rem; color:var(--teal-deep); margin-top:8px; font-family:'IBM Plex Mono', monospace;}
+
+  /* ===== CV ===== */
+  .cv-card{
+    display:flex; align-items:center; gap:26px; flex-wrap:wrap;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:3px solid var(--ochre);
+    padding:30px 32px;
+    border-radius:2px;
+  }
+  .cv-card-icon{
+    width:56px; height:56px; flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:50%;
+    background:var(--paper-deep);
+    color:var(--teal-deep);
+  }
+  .cv-card-icon svg{width:26px; height:26px;}
+  .cv-card-body{flex:1 1 260px;}
+  .cv-card-body h3{font-size:1.15rem; margin-bottom:6px;}
+  .cv-card-body p{margin:0; font-size:0.92rem; color:var(--ink-soft);}
+  .cv-card-actions{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn-primary-alt{background:var(--teal); color:#fff;}
+  .btn-primary-alt:hover{background:var(--teal-deep); transform:translateY(-1px);}
+  .btn-outline{border:1px solid var(--ink); color:var(--ink);}
+  .btn-outline:hover{border-color:var(--ochre); color:var(--ochre);}
+
+  /* ===== CONTACT / FOOTER ===== */
+  footer{
+    background:var(--surface);
+    color:var(--on-surface);
+    padding:64px 0 34px;
+  }
+  .contact-head{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; margin-bottom:44px;}
+  .contact-head h2{color:#F5F3E8; font-size:2rem; max-width:16ch;}
+  .contact-head p{color:#B7CFCE; max-width:38ch; font-size:0.95rem; margin-top:12px;}
+  .contact-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:24px;
+    border-top:1px solid rgba(245,243,232,0.16);
+    padding-top:30px;
+  }
+  .contact-item .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.68rem;
+    text-transform:uppercase; letter-spacing:0.1em; color:#7FA6A2;
+    margin-bottom:8px;
+  }
+  .contact-item a, .contact-item span{
+    color:#F0EEE1; text-decoration:none; font-size:0.92rem;
+  }
+  .contact-item a:hover{color:var(--ochre);}
+  .footer-bottom{
+    margin-top:54px; padding-top:22px;
+    border-top:1px solid rgba(245,243,232,0.12);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+  }
+  .footer-bottom .copy{font-size:0.78rem; color:#7FA6A2;}
+  .social-row{display:flex; gap:12px;}
+  .social-row .icon-btn{background:rgba(245,243,232,0.08); color:#F0EEE1;}
+  .social-row .icon-btn:hover{background:var(--ochre); color:var(--on-accent);}
+
+  /* reveal-on-scroll */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 860px){
+    .about-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    .misc-row{grid-template-columns:1fr;}
+    .ref-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr 1fr;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(3){border-left:none;}
+  }
+  @media (max-width: 640px){
+    nav.links{position:fixed; top:64px; left:0; right:0; background:var(--paper); flex-direction:column; padding:18px 28px; gap:6px; border-bottom:1px solid var(--line); transform:translateY(-130%); transition:transform .2s ease;}
+    nav.links.open{transform:translateY(0);}
+    nav.links a{padding:10px 0; width:100%; border-bottom:1px solid var(--line-soft);}
+    .menu-toggle{display:flex; align-items:center; justify-content:center; width:34px; height:34px; background:none; border:1px solid var(--line); border-radius:2px; cursor:pointer;}
+    .menu-toggle span{display:block; width:16px; height:1.5px; background:var(--ink); position:relative;}
+    .menu-toggle span::before, .menu-toggle span::after{content:""; position:absolute; left:0; width:16px; height:1.5px; background:var(--ink);}
+    .menu-toggle span::before{top:-5px;}
+    .menu-toggle span::after{top:5px;}
+    .pub{grid-template-columns:1fr; gap:6px;}
+    .contact-grid{grid-template-columns:1fr;}
+    .stats{grid-template-columns:1fr 1fr;}
+  }
 </style>
 </head>
 <body>
 
-<header>
-  <nav>
-    <div class="brand">MM<span>.</span></div>
-    <div class="navlinks">
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand"><span class="mark"></span>MM&nbsp;Monir</a>
+    <nav class="links" id="navLinks">
       <a href="#about">About</a>
       <a href="#research">Research</a>
       <a href="#fieldwork">Fieldwork</a>
       <a href="#skills">Skills</a>
+      <a href="#cv">CV</a>
       <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-icon">
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode" type="button">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M20.5 14.5a8.5 8.5 0 1 1-9-11 7 7 0 0 0 9 11z"/></svg>
+      </button>
+      <a class="icon-btn" href="https://www.linkedin.com/in/mdmonirecon" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.86 0-2.15 1.45-2.15 2.94v5.66H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
     </div>
-    <a href="#contact" class="btn btn-line" style="padding:0.5rem 1.1rem; font-size:0.8rem;">Get in touch</a>
-  </nav>
+  </div>
 </header>
 
-<main>
-
-  <!-- HERO -->
-  <section class="band band-ink hero">
-    <div class="wrap">
-      <span class="eyebrow">Khulna, Bangladesh — Energy &amp; Development Economics</span>
-      <h1 class="hero-title">Md. Moniruzzaman Monir</h1>
-      <p class="hero-sub">MSS candidate in Economics in at Khulna University, working on the climate vulnerability–energy poverty nexus among coastal households in Southwestern Bangladesh — grounded in household survey research and applied econometrics.</p>
-      <div class="btnrow">
-        <a href="#research" class="btn btn-solid">View my research</a>
-        <a href="mailto:mmmonirbd25@gmail.com" class="btn btn-line">mmmonirbd25@gmail.com</a>
+<main id="top">
+  <section class="hero">
+    <svg class="contour" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="#3C6E71" stroke-width="1">
+        <path d="M-50,60 C 200,10 350,110 600,70 S 950,10 1250,80" opacity="0.35"/>
+        <path d="M-50,120 C 220,70 380,170 620,130 S 960,70 1250,140" opacity="0.3"/>
+        <path d="M-50,180 C 240,130 400,230 640,190 S 970,130 1250,200" opacity="0.25"/>
+        <path d="M-50,240 C 260,190 420,290 660,250 S 980,190 1250,260" opacity="0.2"/>
+        <path d="M-50,300 C 280,250 440,350 680,310 S 990,250 1250,320" opacity="0.16"/>
+      </g>
+      <g fill="none" stroke="#C4872B" stroke-width="1">
+        <path d="M-50,420 C 250,470 420,390 660,430 S 1000,480 1250,410" opacity="0.28"/>
+        <path d="M-50,460 C 260,500 430,430 670,470 S 1000,510 1250,450" opacity="0.2"/>
+      </g>
+    </svg>
+    <div class="wrap hero-inner">
+      <div class="eyebrow">Economics · Khulna University</div>
+      <h1>Md. Moniruzzaman <em>Monir</em></h1>
+      <p class="hero-sub">Energy &amp; Development Economist studying the climate vulnerability–energy poverty nexus among coastal households in Southwestern Bangladesh — built on survey data I collect myself.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#research">View my research</a>
+        <a class="btn btn-ghost" href="mailto:mmmonirbd25@gmail.com">Get in touch</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num">700+</div><div class="label">Household surveys fielded</div></div>
+        <div class="stat"><div class="num">3.69</div><div class="label">MSS CGPA, Economics</div></div>
+        <div class="stat"><div class="num">2</div><div class="label">Manuscripts in preparation</div></div>
+        <div class="stat"><div class="num">1</div><div class="label">Peer-reviewed publication</div></div>
       </div>
     </div>
-    <div class="ledger wrap">
-      <div class="ledger-cell"><span class="ledger-num">700+</span><span class="ledger-label">Household surveys fielded</span></div>
-      <div class="ledger-cell"><span class="ledger-num">3.65</span><span class="ledger-label">MSS CGPA (expected 2026)</span></div>
-      <div class="ledger-cell"><span class="ledger-num">2</span><span class="ledger-label">Manuscripts in preparation</span></div>
-      <div class="ledger-cell"><span class="ledger-num">1</span><span class="ledger-label">Peer-reviewed publication</span></div>
-    </div>
   </section>
-
-  <svg class="wave wave-ink-to-paper" viewBox="0 0 1200 36" preserveAspectRatio="none"><path d="M0,18 C150,36 350,0 600,18 C850,36 1050,0 1200,18 L1200,36 L0,36 Z"></path></svg>
 
   <!-- ABOUT -->
-  <section id="about" class="band band-paper">
+  <section id="about">
     <div class="wrap">
-      <div class="section-head">
-        <span class="section-num">01 · About</span>
-        <h2 class="section-title">Fieldwork first, models second</h2>
+      <div class="section-head reveal">
+        <div>
+          <div class="tag">01 — About</div>
+          <h2>Fieldwork first, models second</h2>
+        </div>
       </div>
       <div class="about-grid">
-        <div class="about-text">
+        <div class="reveal">
           <p>I'm a Master's candidate in Economics at Khulna University, working at the intersection of energy poverty, climate vulnerability, and household welfare in Bangladesh's southwestern coastal districts.</p>
-          <p>My path here started with a BSS thesis on technology adoption in paddy farming in Gaibandha, and has since taken me through three years of direct household-level fieldwork: salinity-affected coastal communities, water governance, and smallholder livelihoods.</p>
+          <p>My path here started with a BSS thesis on technology adoption in paddy farming in Gaibandha, and has since taken me through three years of direct household-level fieldwork across salinity-affected coastal communities, water governance, and smallholder livelihoods.</p>
           <p>I care about econometrics that stays honest to the survey data behind it — which is why I still enumerate my own surveys rather than working only from secondary datasets.</p>
-        </div>
-        <div class="thesis-card">
-          <span class="k">Current Thesis</span>
-          <p>"Climate Vulnerability and Energy Poverty Nexus among Southwestern Coastal Households in Bangladesh" — Khulna University, expected 2026.</p>
-          <div class="degree-row">
-            <div><strong style="font-size:0.92rem;">MSS, Economics</strong><br><span style="font-size:0.8rem; opacity:0.75;">Khulna University</span></div>
-            <div class="mono" style="font-size:0.85rem; color:var(--ochre);">2026</div>
+          <div class="chips">
+            <span class="chip">Energy Economics</span>
+            <span class="chip">Household Energy Poverty</span>
+            <span class="chip">Renewable Energy Transition</span>
+            <span class="chip">Climate Change Economics</span>
+            <span class="chip">Applied Econometrics</span>
           </div>
-          <div class="degree-row">
-            <div><strong style="font-size:0.92rem;">BSS, Economics</strong><br><span style="font-size:0.8rem; opacity:0.75;">Khulna University · CGPA 3.47</span></div>
-            <div class="mono" style="font-size:0.85rem; color:var(--ochre);">2020–24</div>
+        </div>
+        <div class="reveal">
+          <div class="thesis-card">
+            <div class="tag">MSS Thesis</div>
+            <h3>Climate Vulnerability and Energy Poverty Nexus among Southwestern Coastal Households in Bangladesh</h3>
+            <p>Khulna University · 2026</p>
+          </div>
+          <div class="edu-list">
+            <div class="edu-item">
+              <div class="edu-year">2025–26</div>
+              <div class="edu-body">
+                <h4>MSS, Economics</h4>
+                <div class="school">Khulna University</div>
+                <div class="cgpa">CGPA 3.69 / 4.00</div>
+              </div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-year">2020–24</div>
+              <div class="edu-body">
+                <h4>BSS, Economics</h4>
+                <div class="school">Khulna University</div>
+                <div class="cgpa">CGPA 3.47 / 4.00</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-
-  <svg class="wave wave-paper-to-ink" viewBox="0 0 1200 36" preserveAspectRatio="none"><path d="M0,18 C150,0 350,36 600,18 C850,0 1050,36 1200,18 L1200,36 L0,36 Z"></path></svg>
 
   <!-- RESEARCH -->
-  <section id="research" class="band band-ink">
+  <section id="research" style="background:var(--paper-deep);">
     <div class="wrap">
-      <div class="section-head">
-        <span class="section-num" style="color:var(--teal-bright);">02 · Research</span>
-        <h2 class="section-title">Publications &amp; working papers</h2>
+      <div class="section-head reveal">
+        <div>
+          <div class="tag">02 — Research</div>
+          <h2>Publications &amp; working papers</h2>
+        </div>
       </div>
-
-      <div class="pub-card">
-        <span class="pub-tag">Published · 2026</span>
-        <p class="pub-title">The Relationship between Maternal Education, Household Spending Patterns, and Playtime in Secondary School Students' Academic Achievement</p>
-        <p class="pub-meta">Dewan, K. P., Islam, M. T., &amp; Monir, M. M. · <em>Indonesian Journal of Social Research</em>, 8(1), 69–82 · <a href="https://doi.org/10.30997/ijsr.v8i1.733" style="color:var(--teal);">doi.org/10.30997/ijsr.v8i1.733</a></p>
-      </div>
-
-      <div class="pub-card">
-        <span class="pub-tag">In preparation</span>
-        <p class="pub-title">Impact of Rainwater Harvesting Adoption on Household Well-being in Coastal Bangladesh</p>
-        <p class="pub-meta">Monir, M. M., et al.</p>
-      </div>
-
-      <div class="pub-card">
-        <span class="pub-tag">In preparation</span>
-        <p class="pub-title">Sustainable Consumption among University Students: Evidence from a Knowledge–Attitude–Practice Framework in Bangladesh</p>
-        <p class="pub-meta">Monir, M. M., Prottoy, T. A., Islam, M. T., et al.</p>
-      </div>
-
-      <div class="pub-card">
-        <span class="pub-tag">Conference · 2025</span>
-        <p class="pub-title">Promoting Sustainable Consumption: Knowledge, Attitudes, and Practices among University Students in Bangladesh</p>
-        <p class="pub-meta">Prottoy, T. A., Monir, M. M., Islam, M. T. · Oral presentation, National Conference on Transformative Research and Its Future Impacts, Research &amp; Innovation Centre</p>
-      </div>
-
-      <div class="interest-pills">
-        <span class="pill">Energy Economics</span>
-        <span class="pill">Household Energy Poverty</span>
-        <span class="pill">Renewable Energy Transition</span>
-        <span class="pill">Climate Change Economics</span>
-        <span class="pill">Applied Econometrics</span>
+      <div class="pub-list reveal">
+        <div class="pub">
+          <div class="pub-status published">Published · 2026</div>
+          <div>
+            <h3>The Relationship between Maternal Education, Household Spending Patterns, and Playtime in Secondary School Students' Academic Achievement</h3>
+            <div class="authors">Dewan, K. P., Islam, M. T., &amp; <strong class="me">Monir, M. M.</strong></div>
+            <div class="venue"><em>Indonesian Journal of Social Research</em>, 8(1), 69–82 · <a href="https://doi.org/10.30997/ijsr.v8i1.733" target="_blank" rel="noopener">doi.org/10.30997/ijsr.v8i1.733</a></div>
+            <a class="pdf-link" href="Monir_Published_Paper.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg>
+              See PDF
+            </a>
+          </div>
+        </div>
+        <div class="pub">
+          <div class="pub-status progress">In preparation</div>
+          <div>
+            <h3>Impact of Rainwater Harvesting Adoption on Household Well-being in Coastal Bangladesh</h3>
+            <div class="authors"><strong class="me">Monir, M. M.</strong>, et al.</div>
+          </div>
+        </div>
+        <div class="pub">
+          <div class="pub-status progress">In preparation</div>
+          <div>
+            <h3>Sustainable Consumption among University Students: Evidence from a Knowledge–Attitude–Practice Framework in Bangladesh</h3>
+            <div class="authors"><strong class="me">Monir, M. M.</strong>, Prottoy, T. A., Islam, M. T., et al.</div>
+          </div>
+        </div>
+        <div class="pub">
+          <div class="pub-status talk">Conference · 2025</div>
+          <div>
+            <h3>Promoting Sustainable Consumption: Knowledge, Attitudes, and Practices among University Students in Bangladesh</h3>
+            <div class="authors">Prottoy, T. A., <strong class="me">Monir, M. M.</strong>, Islam, M. T.</div>
+            <div class="venue">Oral presentation, National Conference on Transformative Research and Its Future Impacts, Research &amp; Innovation Centre, Khulna University</div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <svg class="wave wave-ink-to-paper" viewBox="0 0 1200 36" preserveAspectRatio="none"><path d="M0,18 C150,36 350,0 600,18 C850,36 1050,0 1200,18 L1200,36 L0,36 Z"></path></svg>
-
   <!-- FIELDWORK -->
-  <section id="fieldwork" class="band band-paper">
+  <section id="fieldwork">
     <div class="wrap">
-      <div class="section-head">
-        <span class="section-num">03 · Fieldwork &amp; Experience</span>
-        <h2 class="section-title">Where the data comes from</h2>
+      <div class="section-head reveal">
+        <div>
+          <div class="tag">03 — Fieldwork &amp; Experience</div>
+          <h2>Where the data comes from</h2>
+        </div>
       </div>
-      <div class="timeline">
+      <div class="timeline reveal">
         <div class="tl-item">
-          <span class="tl-dot"></span>
-          <h3 class="tl-role">Field Enumerator</h3>
-          <span class="tl-date">2022 – 2024</span>
+          <div class="tl-year">2022 – 2024</div>
+          <h3>Field Enumerator</h3>
+          <div class="tl-role">Household survey research, Southwestern coastal Bangladesh</div>
           <ul>
             <li>Collected, validated, and managed 700+ household surveys using KoboToolbox.</li>
             <li>Conducted household survey research on water governance, saline-free drinking water, multidimensional poverty, and organic food consumption.</li>
@@ -309,9 +677,9 @@
           </ul>
         </div>
         <div class="tl-item">
-          <span class="tl-dot"></span>
-          <h3 class="tl-role">International Affairs Secretary <span class="tl-org">— Khulna University Research Society</span></h3>
-          <span class="tl-date">2023 – 2024</span>
+          <div class="tl-year">2023 – 2024</div>
+          <h3>International Affairs Secretary</h3>
+          <div class="tl-role">Khulna University Research Society</div>
           <ul>
             <li>Coordinated international academic webinars and research exchange activities.</li>
             <li>Supported initiatives promoting international research collaboration.</li>
@@ -321,87 +689,190 @@
     </div>
   </section>
 
-  <svg class="wave wave-paper-to-ink" viewBox="0 0 1200 36" preserveAspectRatio="none"><path d="M0,18 C150,0 350,36 600,18 C850,0 1050,36 1200,18 L1200,36 L0,36 Z"></path></svg>
-
   <!-- SKILLS -->
-  <section id="skills" class="band band-ink">
+  <section id="skills" style="background:var(--paper-deep);">
     <div class="wrap">
-      <div class="section-head">
-        <span class="section-num" style="color:var(--teal-bright);">04 · Technical Skills</span>
-        <h2 class="section-title">Methods, software &amp; tools</h2>
+      <div class="section-head reveal">
+        <div>
+          <div class="tag">04 — Technical Skills</div>
+          <h2>Methods, software &amp; tools</h2>
+        </div>
       </div>
-      <div class="skill-grid">
-        <div class="skill-block">
-          <h3>Research &amp; Econometric Methods</h3>
+      <div class="skills-grid reveal">
+        <div class="skill-col">
+          <h4>Research &amp; Econometric Methods</h4>
           <ul>
-            <li>Survey Design</li><li>Descriptive &amp; Inferential Statistics</li><li>Multiple Linear Regression</li>
-            <li>Logistic Regression</li><li>Propensity Score Matching</li><li>Principal Component Analysis</li>
-            <li>Structural Equation Modeling</li><li>Factor Analysis</li><li>Reliability &amp; Validity Analysis</li><li>Impact Evaluation</li>
+            <li>Survey Design &amp; Questionnaire Development</li>
+            <li>Descriptive &amp; Inferential Statistics</li>
+            <li>Multiple Linear Regression</li>
+            <li>Logistic Regression</li>
+            <li>Propensity Score Matching</li>
+            <li>Principal Component Analysis</li>
+            <li>Structural Equation Modeling</li>
+            <li>Factor Analysis</li>
+            <li>Reliability &amp; Validity Analysis</li>
+            <li>Impact Evaluation</li>
           </ul>
         </div>
-        <div class="skill-block">
-          <h3>Software &amp; Tools</h3>
+        <div class="skill-col">
+          <h4>Software &amp; Tools</h4>
           <ul>
-            <li>Stata</li><li>R</li><li>SPSS</li><li>QGIS</li><li>KoboToolbox</li>
-            <li>EndNote</li><li>LaTeX</li><li>Canva</li><li>Microsoft Office</li>
+            <li>Stata</li>
+            <li>R</li>
+            <li>SPSS</li>
+            <li>QGIS</li>
+            <li>KoboToolbox</li>
+            <li>EndNote</li>
+            <li>LaTeX</li>
+            <li>Microsoft Office Suite</li>
+            <li>Canva</li>
           </ul>
         </div>
-        <div class="skill-block">
-          <h3>Leadership &amp; Volunteering</h3>
+        <div class="skill-col">
+          <h4>Leadership &amp; Volunteering</h4>
           <ul>
             <li>Aspire Leadership Program, Cohort 3 (2025)</li>
             <li>CareerX Program, Bangladesh Youth Leadership Center (2024)</li>
             <li>English–Bangla Transcription, Education Research Bangladesh (2025)</li>
           </ul>
         </div>
-        <div class="skill-block">
-          <h3>Languages</h3>
-          <ul>
-            <li>Bengali — Native</li>
-            <li>English — Professional</li>
-          </ul>
+      </div>
+
+      <div class="misc-row misc-row--single reveal">
+        <div>
+          <h4>Languages</h4>
+          <div class="lang-row">
+            <div class="lang-item"><div class="name">Bengali</div><div class="level">Native</div></div>
+            <div class="lang-item"><div class="name">English</div><div class="level">Professional</div></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <svg class="wave wave-ink-to-paper" viewBox="0 0 1200 36" preserveAspectRatio="none"><path d="M0,18 C150,36 350,0 600,18 C850,36 1050,0 1200,18 L1200,36 L0,36 Z"></path></svg>
-
-  <!-- CONTACT -->
-  <section id="contact" class="band band-paper">
+  <!-- CV -->
+  <section id="cv">
     <div class="wrap">
-      <div class="section-head">
-        <span class="section-num">05 · Contact</span>
-        <h2 class="section-title">Let's talk research</h2>
-        <p style="color:var(--ink-soft); max-width:520px; margin-top:0.8rem; line-height:1.65;">Open to research assistantships, PhD opportunities, and collaboration on energy poverty or climate related research.</p>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-card">
-          <span class="k">Email</span>
-          <a class="v" href="mailto:mmmonirbd25@gmail.com">mmmonirbd25@gmail.com</a>
-        </div>
-        <div class="contact-card">
-          <span class="k">Phone</span>
-          <a class="v" href="tel:+8801609591529">+880 1609591529</a>
-        </div>
-        <div class="contact-card">
-          <span class="k">LinkedIn</span>
-          <a class="v" href="https://linkedin.com/in/mdmonirecon" target="_blank" rel="noopener noreferrer">linkedin.com/in/mdmonirecon</a>
-        </div>
-        <div class="contact-card">
-          <span class="k">Location</span>
-          <span class="v">Gollamari, Khulna, Bangladesh</span>
+      <div class="section-head reveal">
+        <div>
+          <div class="tag">05 — Curriculum Vitae</div>
+          <h2>Full CV</h2>
         </div>
       </div>
-
+      <div class="cv-card reveal">
+        <div class="cv-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5h7M8.5 15.5h7M8.5 9.5h3.5"/></svg>
+        </div>
+        <div class="cv-card-body">
+          <h3>Md. Moniruzzaman Monir — CV</h3>
+          <p>Education, publications, fieldwork experience, and technical skills, in one PDF.</p>
+        </div>
+        <div class="cv-card-actions">
+          <a class="btn btn-primary-alt" href="Monir_CV.pdf" target="_blank" rel="noopener">See PDF</a>
+          <a class="btn btn-outline" href="Monir_CV.pdf" download>Download</a>
+        </div>
+      </div>
     </div>
   </section>
-
 </main>
 
-<footer>
-  © 2026 Md. Moniruzzaman Monir — Built for GitHub Pages
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-head">
+      <h2>Let's talk research</h2>
+      <p>Open to research assistantships, PhD opportunities, and collaboration on energy poverty or climate-related research.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="tag">Email</div>
+        <a href="mailto:mmmonirbd25@gmail.com">mmmonirbd25@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <div class="tag">Phone</div>
+        <a href="tel:+8801609591529">+880 1609591529</a>
+      </div>
+      <div class="contact-item">
+        <div class="tag">LinkedIn</div>
+        <a href="https://www.linkedin.com/in/mdmonirecon" target="_blank" rel="noopener">linkedin.com/in/mdmonirecon</a>
+      </div>
+      <div class="contact-item">
+        <div class="tag">Location</div>
+        <span>Gollamari, Khulna, Bangladesh</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="copy">© 2026 Md. Moniruzzaman Monir. Built for GitHub Pages.</div>
+      <div class="social-row">
+        <a class="icon-btn" href="mailto:mmmonirbd25@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
+        </a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/mdmonirecon" target="_blank" rel="noopener" aria-label="LinkedIn profile">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.86 0-2.15 1.45-2.15 2.94v5.66H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
 </footer>
 
+<script>
+  // dark mode toggle
+  (function(){
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    var sunIcon = btn.querySelector('.icon-sun');
+    var moonIcon = btn.querySelector('.icon-moon');
+
+    function applyTheme(theme){
+      if(theme === 'dark'){
+        root.setAttribute('data-theme', 'dark');
+        sunIcon.style.display = 'none';
+        moonIcon.style.display = 'block';
+      } else {
+        root.removeAttribute('data-theme');
+        sunIcon.style.display = 'block';
+        moonIcon.style.display = 'none';
+      }
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem('mm-theme'); } catch(e){}
+    if(!saved){
+      saved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    applyTheme(saved);
+
+    btn.addEventListener('click', function(){
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('mm-theme', next); } catch(e){}
+    });
+  })();
+
+  // mobile menu toggle
+  var toggle = document.getElementById('menuToggle');
+  var links = document.getElementById('navLinks');
+  if(toggle){
+    toggle.addEventListener('click', function(){
+      var open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    links.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ links.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); });
+    });
+  }
+
+  // reveal on scroll
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduceMotion && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, {threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
 </body>
 </html>
